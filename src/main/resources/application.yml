@@ -1,0 +1,56 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: loja-abadas
+  datasource:
+    # Por padrão usa H2 em arquivo (zero configuração). Para PostgreSQL:
+    # DB_URL=jdbc:postgresql://localhost:5432/loja DB_USER=loja DB_PASSWORD=loja
+    url: ${DB_URL:jdbc:h2:file:./data/loja;MODE=PostgreSQL;AUTO_SERVER=TRUE}
+    username: ${DB_USER:sa}
+    password: ${DB_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate.jdbc.time_zone: America/Sao_Paulo
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 12MB
+  jackson:
+    default-property-inclusion: always
+
+app:
+  cors-origens: ${CORS_ORIGENS:http://localhost:4200}
+  uploads-dir: ${UPLOADS_DIR:./uploads}
+  jwt:
+    # Em produção defina JWT_SECRET com pelo menos 32 caracteres aleatórios.
+    secret: ${JWT_SECRET:troque-este-segredo-em-producao-0123456789-abcdef}
+    expiracao-minutos: 480
+  admin:
+    nome: Lojista
+    email: ${ADMIN_EMAIL:admin@loja.local}
+    senha: ${ADMIN_SENHA:admin12345}
+  pix:
+    # PIX estático para a chave de celular; confirme o crédito manualmente no banco.
+    validade-minutos: 30
+    chave: ${PIX_CHAVE:+5511966252883}
+    nome-recebedor: ${PIX_NOME:LOJA DE ABADAS}
+    cidade: ${PIX_CIDADE:SAO PAULO}
+    webhook-secret: ${PIX_WEBHOOK_SECRET:}
+  editor:
+    max-caracteres-texto: 20
+    dpi-minimo: 150
+    fontes: [Arial, Impact, Verdana, Georgia, Courier New, Trebuchet MS]
+    cores: ['#000000', '#FFFFFF', '#E53935', '#1E88E5', '#43A047', '#FDD835', '#FB8C00', '#8E24AA']
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+logging:
+  level:
+    br.com.lojaabadas: INFO
